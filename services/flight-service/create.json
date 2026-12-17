@@ -1,0 +1,8 @@
+﻿{
+  "flight": {
+    "flight_number": "SU777",
+    "departure": "Moscow",
+    "arrival": "Dubai",
+    "available_seats": 300
+  }
+}

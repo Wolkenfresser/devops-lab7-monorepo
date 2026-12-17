@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+
+package flightpb;
+option go_package = "example.com/flight-service/proto/flightpb";
+
+message Flight {
+  string id = 1;
+  string flight_number = 2;
+  string departure = 3;
+  string arrival = 4;
+  int64 departure_time = 5;
+  int32 available_seats = 6;
+}
+
+message CreateRequest { Flight flight = 1; }
+message CreateResponse { string id = 1; string error = 2; }
+
+message GetByIDRequest { string id = 1; }
+message GetByIDResponse { Flight flight = 1; string error = 2; }
+
+message BookSeatRequest { string id = 1; }
+message BookSeatResponse { string error = 1; }
+
+service FlightService {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc GetByID(GetByIDRequest) returns (GetByIDResponse);
+  rpc BookSeat(BookSeatRequest) returns (BookSeatResponse);
+}
