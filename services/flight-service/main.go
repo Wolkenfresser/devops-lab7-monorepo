@@ -1,3 +1,4 @@
+// Тест paths-filter: изменён только flight-service
 package main
 
 import (
